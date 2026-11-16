@@ -125,6 +125,37 @@ li:hover {
 	text-align: center;
 	margin-bottom: 1em;
 }
+
+.filters{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+/* On cache les boutons radio */
+.filters input[type="radio"] {
+    display: none;
+}
+
+
+/* Apparence normale des filtres */
+.filters label {
+    padding: 8px 15px;
+    border: 1px solid #1D6154;
+    border-radius: 60px;
+    cursor: pointer;
+    background-color: white;
+    color: #1D6154;
+    font-weight: bold;
+}
+
+/* Apparence du filtre sélectionné */
+.filters input[type="radio"]:checked + label {
+    background-color: #1D6154;
+    color: white;
+    border-color: #1D6154;
+}
 .gallery {
 	width: 100%;
 	display: grid;

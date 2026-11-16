@@ -1,23 +1,18 @@
+
 const gallery = document.querySelector(".gallery");
 const filters = document.querySelector(".filters");
 
-
-
 let works = [];
 
+// Récupérer les réalisations
 async function getWorks() {
-
-    // 1. Demander les réalisations au serveur
     const response = await fetch("http://localhost:5678/api/works");
-
-    // 2. Transformer la réponse en données JavaScript
     works = await response.json();
 
-    // 3. Afficher les réalisations
     displayWorks(works);
-    
 }
 
+// Afficher les réalisations
 function displayWorks(works) {
     gallery.innerHTML = "";
 
@@ -41,4 +36,62 @@ function displayWorks(works) {
     });
 }
 
+// Récupérer les catégories
+async function getCategories() {
+    const response = await fetch("http://localhost:5678/api/categories");
+    const categories = await response.json();
+
+    displayCategories(categories);
+}
+
+// Afficher les filtres
+function displayCategories(categories) {
+
+    filters.innerHTML = "";
+
+    // Bouton Tous
+    const inputAll = document.createElement("input");
+    inputAll.type = "radio";
+    inputAll.name = "filter";
+    inputAll.id = "filter-all";
+    inputAll.checked = true;
+
+    const labelAll = document.createElement("label");
+    labelAll.htmlFor = "filter-all";
+    labelAll.textContent = "Tous";
+
+    inputAll.addEventListener("change", function() {
+        displayWorks(works);
+    });
+
+    filters.appendChild(inputAll);
+    filters.appendChild(labelAll);
+
+    // Boutons des catégories
+    categories.forEach(function(category, index) {
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "filter";
+        input.id = `filter-${index}`;
+
+        const label = document.createElement("label");
+        label.htmlFor = input.id;
+        label.textContent = category.name;
+
+        input.addEventListener("change", function() {
+            const worksFiltered = works.filter(function(work) {
+                return Number(work.categoryId) === Number(category.id);
+            });
+
+            displayWorks(worksFiltered);
+        });
+
+        filters.appendChild(input);
+        filters.appendChild(label);
+    });
+}
+
+// Lancer les fonctions
 getWorks();
+getCategories();
