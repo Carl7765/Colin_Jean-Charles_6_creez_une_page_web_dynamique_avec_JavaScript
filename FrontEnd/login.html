@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Sophie Bluel</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Raleway:ital,wght@0,100..900;1,100..900&family=Shrikhand&family=Work+Sans:ital,wght@0,500;1,500&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+  <div class="page-wrapper">
+
+    <header>
+      <h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">projets</a></li>
+          <li>contact</li>
+          <li id="login-link">
+            <a href="login.html">login</a>
+          </li>
+          <li><img src="./assets/icons/instagram.png" alt="Instagram"></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="container">
+      <main>
+        <section id="login">
+          <h2>Log In</h2>
+
+          <form id="login-form">
+            <fieldset>
+
+              <legend>E-mail</legend>
+              <label for="email" class="visually-hidden">E-mail</label>
+              <input type="email" id="email" name="email" required> <br>
+
+            </fieldset>
+
+            <fieldset>
+              <legend>Mot de passe</legend>
+
+              <label for="password" class="visually-hidden">mot de passe</label>
+              <input type="password" id="password" name="password" required> <br>
+
+              <input type="submit" value="Se connecter">
+
+            </fieldset>
+
+            <a href="#"> mot de passe oublié</a>
+
+          </form>
+
+        </section>
+      </main>
+    </div>
+    <footer>
+      <nav>
+        <ul>
+          <li>Mentions Légales</li>
+        </ul>
+      </nav>
+    </footer>
+    <script src="login.js"></script>
+  </div>
+</body>
+
+</html>
