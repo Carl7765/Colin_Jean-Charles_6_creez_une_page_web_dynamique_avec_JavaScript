@@ -95,3 +95,39 @@ function displayCategories(categories) {
 // Lancer les fonctions
 getWorks();
 getCategories();
+
+const token = localStorage.getItem("token");
+const loginLink = document.querySelector("#login-link");
+const editButton = document.querySelector("#edit-button");
+const editMode = document.querySelector("#edit-mode");
+
+if (token) {
+
+    loginLink.innerHTML = '<a href="#" id="logout">logout</a>';
+
+    editButton.style.display = "block";
+    editMode.style.display = "block";
+
+  const logout = document.querySelector("#logout");
+
+    logout.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        localStorage.removeItem("token");
+
+        window.location.href = "index.html";
+    });
+
+} else {
+
+    editButton.style.display = "none";
+    editMode.style.display = "none";
+
+}
+
+if (token) {
+    editButton.style.display = "block";
+    filters.style.display = "none";
+} else {
+    editButton.style.display = "none";
+}
