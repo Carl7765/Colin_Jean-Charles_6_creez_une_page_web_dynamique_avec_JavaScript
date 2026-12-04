@@ -180,27 +180,106 @@ const addPhotoButton = document.querySelector("#add-photo");
 const addPhotoModal = document.querySelector("#modal-add-photo");
 const backToGallery = document.querySelector("#back-to-gallery");
 const closeModalAdd = document.querySelector("#close-modal-add");
+
+// Fermer la modale en cliquant à l'extérieur
+modal.addEventListener("click", function(event) {
+    if (event.target === modal) {
+        modal.close();
+    }
+});
+
 const galleryModal = modalGallery.parentElement;
 const photoInput = document.querySelector("#photo");
 const photoPreview = document.querySelector("#photo-preview");
+photoInput.addEventListener("change", function() {
+    const file = photoInput.files[0];
+
+    if (file) {
+        photoPreview.src = URL.createObjectURL(file);
+        photoPreview.style.display = "block";
+    }
+});
 // Récupération du formulaire
 const addPhotoForm = document.querySelector("#add-photo-form");
+// Événement de validation
+
+addPhotoForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+
+    const photo = photoInput.files[0];
+    const title = document.querySelector("#title").value.trim();
+    const category = document.querySelector("#category").value;
+
+
+    if (!photo || !title || !category) {
+        alert("Merci de remplir tous les champs !");
+        return;
+    }
+
+    if (!photo.type.startsWith("image/")) {
+        alert("Veuillez sélectionner une image !");
+        return;
+}
+
+    const formData = new FormData();
+
+    formData.append("image", photo);
+    formData.append("title", title);
+    formData.append("category", category);
+
+    const response = await fetch("http://localhost:5678/api/works", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        },
+        body: formData
+    });
+
+    console.log(response);
+    console.log("Statut :", response.status);
+    console.log("Réponse OK :", response.ok);
+
+if (response.ok) {
+    const newWork = await response.json();
+
+
+    works.push(newWork);
+
+    displayWorks(works);
+    displayModalGallery();
+
+    addPhotoForm.reset();
+    
+
+    photoPreview.removeAttribute("src");
+    photoPreview.style.display = "none";
+
+    modal.close();
+    addPhotoModal.style.display = "none";
+    galleryModal.style.display = "block";
+}
+else {
+    alert("Une erreur est survenue lors de l'ajout du projet.");
+}
+});
+
 
 if (token) {
 
-    loginLink.innerHTML = '<a href="#" id="logout">logout</a>';
+    loginLink.innerHTML = '<a href="#" id="logout" style="color: black;">logout</a>';
 
     editButton.style.display = "block";
     editMode.style.display = "block";
 
 // Ouvrir la modale
     editButton.addEventListener("click", function() {
-    modal.style.display = "flex";
+    modal.showModal();
     displayModalGallery();
 });
 
     closeModal.addEventListener("click", function() {
-    modal.style.display = "none";
+    modal.close();
 });
 // Afficher le formulaire d'ajout
 addPhotoButton.addEventListener("click", function() {
@@ -218,16 +297,16 @@ addPhotoButton.addEventListener("click", function() {
 });
 
 // Revenir à la galerie
-backToGallery.addEventListener("click", function() {
+    backToGallery.addEventListener("click", function() {
     addPhotoModal.style.display = "none";
     galleryModal.style.display = "block";
 });
 
 // Fermer la modale depuis le formulaire
-closeModalAdd.addEventListener("click", function() {
+    closeModalAdd.addEventListener("click", function() {
     addPhotoModal.style.display = "none";
     galleryModal.style.display = "block";
-    modal.style.display = "none";
+    modal.close();
 });
 
   const logout = document.querySelector("#logout");
@@ -253,3 +332,23 @@ if (token) {
 } else {
     editButton.style.display = "none";
 }
+const photo = document.querySelector("#photo");
+const title = document.querySelector("#title");
+const category = document.querySelector("#category");
+const submit = document.querySelector("#submit-photo");
+
+function checkForm() {
+    const isValid =
+        photo.files.length > 0 &&
+        title.value.trim() !== "" &&
+        category.value !== "";
+
+    submit.disabled = !isValid;
+}
+
+photo.addEventListener("change", checkForm);
+title.addEventListener("input", checkForm);
+category.addEventListener("change", checkForm);
+
+// Vérification dès le chargement
+checkForm();

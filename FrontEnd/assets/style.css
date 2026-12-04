@@ -305,15 +305,26 @@ footer nav ul {
 }
 .modal {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: none;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    border: none;
+    padding: 0;
+    background: transparent;
     justify-content: center;
     align-items: center;
     z-index: 1000;
+}
+
+.modal[open] {
+    display: flex;
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.5);
 }
 
 .modal-wrapper {
