@@ -25,7 +25,7 @@ function displayWorks(works) {
 
         const image = document.createElement("img");
         image.src = work.imageUrl;
-        image.alt = work.title;
+        image.alt = "";
         image.style.width = "100%";
         image.style.height = "auto";
         image.style.backgroundColor = "lightgray";
@@ -252,7 +252,7 @@ if (response.ok) {
     addPhotoForm.reset();
     
 
-    photoPreview.removeAttribute("src");
+    photoPreview.src = "data:,";
     photoPreview.style.display = "none";
 
     modal.close();
@@ -276,6 +276,7 @@ if (token) {
     editButton.addEventListener("click", function() {
     modal.showModal();
     displayModalGallery();
+    closeModal.focus();
 });
 
     closeModal.addEventListener("click", function() {
@@ -288,24 +289,26 @@ addPhotoButton.addEventListener("click", function() {
     addPhotoForm.reset();
 
     // Effacer l'aperçu de la photo
-    photoPreview.removeAttribute("src");
+    photoPreview.src = "data:,";
     photoPreview.style.display = "none";
 
     // Afficher le formulaire
     galleryModal.style.display = "none";
     addPhotoModal.style.display = "block";
+
+    closeModalAdd.focus();
 });
 
 // Revenir à la galerie
     backToGallery.addEventListener("click", function() {
     addPhotoModal.style.display = "none";
     galleryModal.style.display = "block";
+
+    addPhotoButton.focus();
 });
 
 // Fermer la modale depuis le formulaire
     closeModalAdd.addEventListener("click", function() {
-    addPhotoModal.style.display = "none";
-    galleryModal.style.display = "block";
     modal.close();
 });
 

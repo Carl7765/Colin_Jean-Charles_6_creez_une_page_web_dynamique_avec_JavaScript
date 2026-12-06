@@ -40,7 +40,7 @@
     </header>
     <div class="container">
       <main>
-        <section id="introduction">
+        <div id="introduction">
           <figure>
             <img src="./assets/images/sophie-bluel.png" alt="">
           </figure>
@@ -57,18 +57,21 @@
             <p>En cas de besoin, une équipe pluridisciplinaire peut-être constituée : architecte DPLG, décorateur(trice)
             </p>
           </article>
-        </section>
+        </div>
         <section id="portfolio">
           <div class="portfolio-title">
             <h2>Mes Projets</h2>
-            <button id="edit-button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
-                fill="none">
+            <button id="edit-button" aria-label="Modifier les projets"><svg xmlns="http://www.w3.org/2000/svg"
+                width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M13.5229 1.68576L13.8939 2.05679C14.1821 2.34503 14.1821 2.81113 13.8939 3.0963L13.0016 3.99169L11.5879 2.57808L12.4803 1.68576C12.7685 1.39751 13.2346 1.39751 13.5198 1.68576H13.5229ZM6.43332 7.73578L10.5484 3.61759L11.9621 5.03121L7.84387 9.14633C7.75494 9.23525 7.64455 9.29964 7.52496 9.33337L5.73111 9.84546L6.2432 8.05162C6.27693 7.93203 6.34133 7.82164 6.43025 7.73271L6.43332 7.73578ZM11.4408 0.646245L5.39074 6.6932C5.12397 6.95998 4.93078 7.28808 4.82959 7.64685L3.9526 10.7133C3.879 10.9708 3.94953 11.2468 4.13965 11.4369C4.32977 11.627 4.60574 11.6976 4.86332 11.624L7.92973 10.747C8.29156 10.6427 8.61967 10.4495 8.88338 10.1858L14.9334 4.13888C15.7951 3.27722 15.7951 1.87894 14.9334 1.01728L14.5624 0.646245C13.7007 -0.215415 12.3024 -0.215415 11.4408 0.646245ZM2.69844 1.84214C1.20816 1.84214 0 3.05031 0 4.54058V12.8812C0 14.3715 1.20816 15.5796 2.69844 15.5796H11.0391C12.5293 15.5796 13.7375 14.3715 13.7375 12.8812V9.44683C13.7375 9.039 13.4094 8.71089 13.0016 8.71089C12.5937 8.71089 12.2656 9.039 12.2656 9.44683V12.8812C12.2656 13.5589 11.7167 14.1078 11.0391 14.1078H2.69844C2.02076 14.1078 1.47188 13.5589 1.47188 12.8812V4.54058C1.47188 3.86291 2.02076 3.31402 2.69844 3.31402H6.13281C6.54065 3.31402 6.86875 2.98591 6.86875 2.57808C6.86875 2.17025 6.54065 1.84214 6.13281 1.84214H2.69844Z"
                   fill="black" />
               </svg>modifier</button>
           </div>
           <div class="filters">
+            <fieldset>
+              <legend class="visually-hidden">Catégories</legend>
+            </fieldset>
 
           </div>
           <div class="gallery">
@@ -98,26 +101,29 @@
       </nav>
     </footer>
 
-    <dialog id="modal" class="modal" closedby="any">
+    <dialog id="modal" class="modal" closedby="any" aria-labelledby="gallery-title">
       <div class="modal-wrapper">
-        <button id="close-modal" class="close-modal">×</button>
+        <button id="close-modal" class="close-modal" aria-label="Fermer la fenêtre"><span
+            aria-hidden="true">×</span></button>
 
-        <h2>Galerie photo</h2>
+        <h2 id="gallery-title">Galerie photo</h2>
 
         <div id="modal-gallery"></div>
 
         <button id="add-photo">Ajouter une photo</button>
       </div>
       <div id="modal-add-photo" class="modal-wrapper" style="display: none;">
-        <button id="back-to-gallery"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="18" viewBox="0 0 21 18"
-            fill="none">
+        <button id="back-to-gallery" aria-label="Retour à la galerie">
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="18" viewBox="0 0 21 18" fill="none"
+            aria-hidden="true">
             <path
               d="M0.439478 7.94458C-0.146493 8.53055 -0.146493 9.48217 0.439478 10.0681L7.9399 17.5686C8.52587 18.1545 9.47748 18.1545 10.0635 17.5686C10.6494 16.9826 10.6494 16.031 10.0635 15.445L5.11786 10.5041H19.4999C20.3297 10.5041 21 9.83375 21 9.00402C21 8.17428 20.3297 7.50393 19.4999 7.50393H5.12255L10.0588 2.56303C10.6447 1.97706 10.6447 1.02545 10.0588 0.439478C9.47279 -0.146493 8.52118 -0.146493 7.93521 0.439478L0.43479 7.9399L0.439478 7.94458Z"
               fill="black" />
           </svg></button>
-        <button id="close-modal-add" class="close-modal">×</button>
+        <button id="close-modal-add" class="close-modal" aria-label="Fermer la fenêtre"><span
+            aria-hidden="true">×</span></button>
 
-        <h2>Ajout photo</h2>
+        <h2 id="add-photo-title">Ajout photo</h2>
 
         <form id="add-photo-form">
           <div class="container-photo">
@@ -134,7 +140,7 @@
               <span class="photo-info">jpg, png : 4mo max</span>
             </label>
             <input type="file" id="photo" name="image" accept="image/*">
-            <img id="photo-preview" src="" alt="Aperçu de la photo" style="display: none; max-width: 200px;">
+            <img id="photo-preview" src="data:," alt="Aperçu de la photo" style="display: none; max-width: 200px;">
           </div>
           <label for="title">Titre</label>
           <input type="text" id="title" name="title">

@@ -76,7 +76,13 @@ list-style-type: none;
 header a{
 
 text-decoration: none;
+
 }
+header h1 span {
+    color: #A45B35;
+    font-size: 16px;
+}
+
 .page-wrapper {
     position: relative;
     width: 100%;
@@ -155,10 +161,10 @@ li:hover {
 	color: #B1663C;
 }
 #introduction {
-	display: flex;
-	align-items: center;
-  margin-bottom: 8rem;
-  gap: 70px;
+    display: flex;
+    align-items: center;
+    margin: 50px 0 8rem;
+    gap: 70px;
 }
 #introduction figure {
 	flex: 1.2
