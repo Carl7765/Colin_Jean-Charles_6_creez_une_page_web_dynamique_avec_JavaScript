@@ -28,14 +28,7 @@ article, aside, details, figcaption, figure,
 footer, header, hgroup, menu, nav, section {
 	display: block;
 }
-footer{
-display: flex;
-justify-content: right;
-align-items: center;
-height: 60px;
-background-color: white;
 
-}
 body {
 	line-height: 1;
 }
@@ -79,33 +72,18 @@ text-decoration: none;
 
 }
 header h1 span {
-    color: #A45B35;
-    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: 400;
 }
 
 .page-wrapper {
     position: relative;
-    width: 100%;
+    width: 80%;
     box-sizing: border-box;
     background-color: #FFFEF8;
-}
-.page-wrapper::before,
-.page-wrapper::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background-color: #B1663C;
+    margin: auto;
 }
 
-.page-wrapper::before {
-    left: max(0px, calc((100% - 1140px) / 2));
-}
-
-.page-wrapper::after {
-    right: max(0px, calc((100% - 1140px) / 2));
-}
 .container {
     box-sizing: border-box;
     max-width: 1140px;
@@ -203,14 +181,16 @@ li:hover {
 }
 
 /* Apparence normale des filtres */
+
 .filters label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
     padding: 8px 15px;
     border: 1px solid #1D6154;
     border-radius: 60px;
     cursor: pointer;
     background-color: white;
     color: #1D6154;
-    font-weight: bold;
 }
 
 /* Apparence du filtre sélectionné */
@@ -274,6 +254,14 @@ input[type="submit"]{
 	border-radius: 60px ;
   height: 36px;
   width: 179px;
+}
+footer{
+display: flex;
+justify-content: right;
+align-items: center;
+height: 60px;
+background-color: white;
+
 }
 
 footer nav ul {
@@ -603,4 +591,41 @@ fieldset{
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-page .page-wrapper {
+    flex: 1;
+}
+
+.login-page .container {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+}
+
+.login-page main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-page #login {
+    margin: 0;
+}
+.login-page #login-link a {
+    font-weight: bold;
+}
+header nav a:hover {
+    color: blue;
+}
+header nav a,
+header nav a:visited {
+    color: black;
+    text-decoration: none;
 }
