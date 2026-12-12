@@ -1,4 +1,3 @@
-
 const gallery = document.querySelector(".gallery");
 const filters = document.querySelector(".filters");
 const modalGallery = document.querySelector("#modal-gallery");
@@ -110,7 +109,17 @@ async function getCategories() {
 function displayCategories(categories) {
 
     filters.innerHTML = "";
-  const categorySelect = document.querySelector("#category");
+
+    const fieldset = document.createElement("fieldset");
+
+    const legend = document.createElement("legend");
+    legend.textContent = "Catégories";
+    legend.classList.add("visually-hidden");
+
+    fieldset.appendChild(legend);
+    filters.appendChild(fieldset);
+
+    const categorySelect = document.querySelector("#category");
 
     categorySelect.innerHTML = '<option value="">Choisir une catégorie</option>';
 
@@ -138,8 +147,8 @@ function displayCategories(categories) {
         displayWorks(works);
     });
 
-    filters.appendChild(inputAll);
-    filters.appendChild(labelAll);
+    fieldset.appendChild(inputAll);
+    fieldset.appendChild(labelAll);
 
     // Boutons des catégories
     categories.forEach(function(category, index) {
@@ -161,8 +170,8 @@ function displayCategories(categories) {
             displayWorks(worksFiltered);
         });
 
-        filters.appendChild(input);
-        filters.appendChild(label);
+        fieldset.appendChild(input);
+        fieldset.appendChild(label);
     });
 }
 
