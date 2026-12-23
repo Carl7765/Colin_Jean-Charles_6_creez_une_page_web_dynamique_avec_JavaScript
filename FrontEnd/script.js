@@ -210,6 +210,15 @@ photoInput.addEventListener("change", function() {
 });
 // Récupération du formulaire
 const addPhotoForm = document.querySelector("#add-photo-form");
+
+// Réinitialiser le preview à la fermeture de la modale
+
+modal.addEventListener("close", function() {
+    addPhotoForm.reset();
+    photoPreview.src = "data:,";
+    photoPreview.style.display = "none";
+});
+
 // Événement de validation
 
 addPhotoForm.addEventListener("submit", async function(event) {
